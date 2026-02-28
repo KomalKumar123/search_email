@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <link rel="stylesheet" href="/static/style.css">
+
+<div class="hero">
+    <h1>🔍 Student Search</h1>
+
+    <div>
+        <input type="text" id="searchBox" placeholder="Search email">
+        <button onclick="search()">Search</button>
+    </div>
+
+    <div id="results"></div>
+</div>
+</body>
+<script>
+   function search() {
+    let q = document.getElementById("searchBox").value;
+
+    fetch(`/search?q=${q}`)
+        .then(res => res.json())
+        .then(data => {
+            let results = document.getElementById("results");
+            results.innerHTML = "";
+
+            if (data.length === 0) {
+                results.innerHTML = "<p>No results found</p>";
+                return;
+            }
+
+            data.forEach(item => {
+
+                let card = `<div class="card">`;
+
+                for (let key in item) {
+                    card += `
+                        <p><strong>${key}:</strong> ${item[key]}</p>
+                    `;
+                }
+
+                card += `</div>`;
+
+                results.innerHTML += card;
+            });
+        });
+}
+
+document.getElementById("searchBox").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        search();
+    }
+});
+</script>
+</html>
